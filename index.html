@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Generador de Mazmorras Procedimentales — BSP</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div>
+    <h1>Generador de Mazmorras <span class="badge">BSP</span></h1>
+    <p class="sub">Partición binaria del espacio · conectividad verificada por BFS · llaves/puertas en orden · semilla reproducible</p>
+  </div>
+  <div class="seedbox">
+    <label>Semilla <input id="seed" value="mazmorra-1" spellcheck="false" /></label>
+    <button id="btn-gen" class="primary">Regenerar</button>
+    <button id="btn-rand">Aleatoria</button>
+  </div>
+</header>
+
+<main>
+  <section class="controls">
+    <label>Profundidad BSP <b id="v-depth">4</b>
+      <input id="in-depth" type="range" min="2" max="5" value="4" /></label>
+    <label>Llaves / puertas <b id="v-keys">2</b>
+      <input id="in-keys" type="range" min="0" max="4" value="2" /></label>
+    <label>Pasillos extra <b id="v-loops">2</b>
+      <input id="in-loops" type="range" min="0" max="6" value="2" /></label>
+    <label class="chk"><input id="in-graph" type="checkbox" checked /> Grafo sobre el mapa</label>
+    <label class="chk"><input id="in-ids" type="checkbox" checked /> IDs de sala</label>
+    <label class="chk"><input id="in-abstract" type="checkbox" checked /> Grafo abstracto (BFS)</label>
+  </section>
+
+  <div class="layout">
+    <section class="mapwrap">
+      <canvas id="map" width="900" height="600"></canvas>
+      <div class="legend">
+        <span><i class="sw floor"></i>suelo</span>
+        <span><i class="sw wall"></i>muro</span>
+        <span><i class="sw in"></i>entrada</span>
+        <span><i class="sw out"></i>salida</span>
+        <span><i class="sw door"></i>puerta 🔒</span>
+        <span><i class="sw key"></i>llave 🔑</span>
+        <span><i class="sw edge"></i>pasillo / arista</span>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="card" id="stats"></div>
+      <div class="card">
+        <h3>Grafo de conectividad (lista de adyacencia)</h3>
+        <div id="adj" class="adj"></div>
+      </div>
+      <div class="card" id="abstract-card">
+        <h3>Grafo abstracto por niveles BFS</h3>
+        <canvas id="graph" width="340" height="260"></canvas>
+      </div>
+      <div class="card">
+        <h3>Orden de progresión</h3>
+        <div id="prog"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <span>BSP: cada nodo interno conecta sus dos hijos → árbol conexo por construcción + BFS de verificación.</span>
+</footer>
+
+<script src="dungeon.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
